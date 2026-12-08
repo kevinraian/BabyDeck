@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BabyDeck showcase</title>
+<!-- Gera docs/preview.png: um deck com todos os jogos em ação.
+     Uso: msedge --headless=new --force-device-scale-factor=2 --window-size=1120,480 --screenshot=docs/preview.png "http://localhost:8766/tools/showcase.html" -->
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: linear-gradient(135deg, #FFE5EC 0%, #E0F2FF 55%, #E8FFE5 100%); font-family: "Segoe UI", system-ui, sans-serif;
+         display: flex; align-items: center; justify-content: center; gap: 44px; }
+  .title h1 { margin: 0; font-size: 54px; color: #3D2C5E; letter-spacing: -1px; }
+  .title p { margin: 8px 0 0; font-size: 20px; color: #5B4B7A; max-width: 260px; line-height: 1.35; }
+  .deck { background: #1E1E24; padding: 18px; border-radius: 28px; box-shadow: 0 18px 40px rgba(40,30,80,.28);
+          display: grid; grid-template-columns: repeat(5, 104px); gap: 12px; }
+  .deck img { width: 104px; height: 104px; border-radius: 18px; background: #000; display: block; }
+</style>
+</head>
+<body>
+<div class="title"><h1>👶 BabyDeck</h1><p>Gentle games for little hands on the Ulanzi Deck.</p></div>
+<div class="deck" id="deck"></div>
+<script>
+  var $UD = { language: new URLSearchParams(location.search).get('lang') || 'en', setBaseDataIcon: function () {} };
+</script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/sound.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/draw.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/voices.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/BabyKeys.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Balloon.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/MusicBox.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Vehicles.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Bubbles.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Firefly.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Feed.js"></script>
+<script>
+  // sem sons e sem timers globais: só desenhos estáticos
+  ['play', 'note', 'bell', 'noise', 'animal', 'realAnimal', 'realPlay', 'whoosh', 'tada', 'inflate', 'pop', 'rise'].forEach(function (f) { Sound[f] = function () {}; });
+  clearInterval(Baby.attractTimer);
+
+  var keys = [];
+  function add(k) { keys.push(k); return k; }
+  var n = 0;
+  function make(Type) { return add(new Type('k' + (n++))); }
+
+  // Linha 1
+  var dog = make(AnimalKey); dog.idx = 0;
+  var peek = make(PeekabooKey); peek.animal = ANIMALS[3];
+  var music = make(MusicBoxKey);
+  var car = make(VehicleKey); car.idx = 0;
+  var balloon = make(BalloonKey); balloon.color = '#FF4D6D'; balloon.level = 2;
+  // Linha 2
+  var feed = make(FeedKey); feed.color = '#F7A1C4'; feed.level = 2; feed.food = 0;
+  var bubble = make(BubbleKey);
+  var fly = make(FireflyKey);
+  var cow = make(AnimalKey); cow.idx = 2;
+  var train = make(VehicleKey); train.idx = 1;
+  // Linha 3: xilofone de notinhas
+  var notes = [0, 1, 2, 3, 4].map(function () { return make(NoteKey); });
+
+  Firefly.at = fly.context; Firefly.phase = 1.6;
+  MusicBox.pos = 26;
+
+  function snapshot() {
+    clearInterval(Bubbles.ticker); clearInterval(Bubbles.spawner);
+    clearInterval(Firefly.pulseTimer); clearInterval(Firefly.moveTimer);
+    var deck = document.getElementById('deck');
+    keys.forEach(function (k) { var img = document.createElement('img'); img.src = k.canvas.toDataURL(); deck.appendChild(img); });
+    document.title = 'ready';
+  }
+
+  // estados "em ação"
+  keys.forEach(function (k) { k.refresh(); });
+  dog.onPress();                 // pulando com "Woof woof!"
+  cow.onPress();
+  train.onPress();
+  peek.onPress();                // abre a cortina -> "Found you!"
+  notes[2].onPress();
+  feed.onPress();                // "Yum!"
+  bubble.bubbles = [{ x: 50, y: 70, r: 26, rMax: 26, vy: 0, ph: 0, hue: 190 }, { x: 96, y: 34, r: 18, rMax: 18, vy: 0, ph: 2, hue: 300 }];
+  bubble.draw();
+  fly.drawIdle(0);
+  music.drawIdle(0);
+
+  // congela no meio das animações
+  setTimeout(function () {
+    [dog, cow].forEach(function (k) { k.token++; });
+    train.token++;
+    feed.token++;
+    notes[2].token++;
+    // balão no momento do POP
+    balloon.pop();
+    setTimeout(function () { balloon.token++; peek.token++; snapshot(); }, 160);
+  }, 300);
+</script>
+</body>
+</html>

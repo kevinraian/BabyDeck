@@ -1,0 +1,173 @@
+{
+    "Name": "BabyDeck",
+    "Version": "1.5.0",
+    "Author": "Kevin Raian",
+    "Description": "Gentle games for babies and toddlers: animals, peekaboo, music, balloons, bubbles, vehicles and more. No losing, no timers, just fun.",
+    "URL": "https://github.com/kevinraian/BabyDeck",
+    "UUID": "com.kevinraian.babydeck",
+    "Icon": "assets/icons/icon.png",
+    "Category": "BabyDeck",
+    "CategoryIcon": "assets/icons/icon.png",
+    "CodePath": "plugin/app.html",
+    "Type": "JavaScript",
+    "PrivateAPI": true,
+    "SupportedInMultiActions": false,
+    "OS": [
+        {
+            "Platform": "mac",
+            "MinimumVersion": "10.11"
+        },
+        {
+            "Platform": "windows",
+            "MinimumVersion": "10"
+        }
+    ],
+    "Software": {
+        "MinimumVersion": "6.1"
+    },
+    "Actions": [
+        {
+            "Name": "Animals",
+            "Icon": "assets/icons/action-bichinho.png",
+            "States": [
+                {
+                    "Name": "Animals",
+                    "Image": "assets/icons/action-bichinho.png"
+                }
+            ],
+            "Tooltip": "Tap and the animal jumps and makes its sound. Every tap brings a new friend.",
+            "UUID": "com.kevinraian.babydeck.bichinho",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Peekaboo",
+            "Icon": "assets/icons/action-esconde.png",
+            "States": [
+                {
+                    "Name": "Peekaboo",
+                    "Image": "assets/icons/action-esconde.png"
+                }
+            ],
+            "Tooltip": "Peekaboo? Found you! The curtain opens to reveal an animal.",
+            "UUID": "com.kevinraian.babydeck.esconde",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Little Notes",
+            "Icon": "assets/icons/action-notinha.png",
+            "States": [
+                {
+                    "Name": "Little Notes",
+                    "Image": "assets/icons/action-notinha.png"
+                }
+            ],
+            "Tooltip": "Each key is a color and a musical note. Place several to build a xylophone!",
+            "UUID": "com.kevinraian.babydeck.notinha",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Pop the Balloon",
+            "Icon": "assets/icons/action-balao.png",
+            "States": [
+                {
+                    "Name": "Pop the Balloon",
+                    "Image": "assets/icons/action-balao.png"
+                }
+            ],
+            "Tooltip": "Each tap inflates the balloon a little… on the third: POP! Then a new one floats up.",
+            "UUID": "com.kevinraian.babydeck.balao",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Animals (real sounds)",
+            "Icon": "assets/icons/action-bichinho-real.png",
+            "States": [
+                {
+                    "Name": "Animals (real sounds)",
+                    "Image": "assets/icons/action-bichinho-real.png"
+                }
+            ],
+            "Tooltip": "Same as Animals, but with real recordings of the animals.",
+            "UUID": "com.kevinraian.babydeck.bichinhoreal",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Peekaboo (real sounds)",
+            "Icon": "assets/icons/action-esconde-real.png",
+            "States": [
+                {
+                    "Name": "Peekaboo (real sounds)",
+                    "Image": "assets/icons/action-esconde-real.png"
+                }
+            ],
+            "Tooltip": "Same as Peekaboo, but the animal makes its real sound.",
+            "UUID": "com.kevinraian.babydeck.escondereal",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Music Box",
+            "Icon": "assets/icons/action-caixinha.png",
+            "States": [
+                {
+                    "Name": "Music Box",
+                    "Image": "assets/icons/action-caixinha.png"
+                }
+            ],
+            "Tooltip": "Each tap plays the next note of \"Twinkle, Twinkle, Little Star\". Any tapping becomes music!",
+            "UUID": "com.kevinraian.babydeck.caixinha",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Vehicles",
+            "Icon": "assets/icons/action-veiculos.png",
+            "States": [
+                {
+                    "Name": "Vehicles",
+                    "Image": "assets/icons/action-veiculos.png"
+                }
+            ],
+            "Tooltip": "Car, train, ambulance, plane… each with its own gentle real sound. Tap and it drives away!",
+            "UUID": "com.kevinraian.babydeck.veiculos",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Soap Bubbles",
+            "Icon": "assets/icons/action-bolhas.png",
+            "States": [
+                {
+                    "Name": "Soap Bubbles",
+                    "Image": "assets/icons/action-bolhas.png"
+                }
+            ],
+            "Tooltip": "Bubbles float up from the wand. Tap to pop them; tap an empty key to blow new ones.",
+            "UUID": "com.kevinraian.babydeck.bolhas",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Catch the Firefly",
+            "Icon": "assets/icons/action-vagalume.png",
+            "States": [
+                {
+                    "Name": "Catch the Firefly",
+                    "Image": "assets/icons/action-vagalume.png"
+                }
+            ],
+            "Tooltip": "A firefly wanders slowly between keys. Tap it to see it glow! (Use several keys.)",
+            "UUID": "com.kevinraian.babydeck.vagalume",
+            "SupportedInMultiActions": false
+        },
+        {
+            "Name": "Feed Me",
+            "Icon": "assets/icons/action-comidinha.png",
+            "States": [
+                {
+                    "Name": "Feed Me",
+                    "Image": "assets/icons/action-comidinha.png"
+                }
+            ],
+            "Tooltip": "Tap to feed the little creature. On the fourth fruit: giggles… and a tiny burp!",
+            "UUID": "com.kevinraian.babydeck.comidinha",
+            "SupportedInMultiActions": false
+        }
+    ]
+}

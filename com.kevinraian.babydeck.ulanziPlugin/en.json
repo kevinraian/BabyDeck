@@ -1,0 +1,51 @@
+{
+  "Name": "BabyDeck",
+  "Description": "Gentle games for babies and toddlers: animals, peekaboo, music, balloons, bubbles, vehicles and more. No losing, no timers, just fun.",
+  "Actions": [
+    {
+      "Name": "Animals",
+      "Tooltip": "Tap and the animal jumps and makes its sound. Every tap brings a new friend."
+    },
+    {
+      "Name": "Peekaboo",
+      "Tooltip": "Peekaboo? Found you! The curtain opens to reveal an animal."
+    },
+    {
+      "Name": "Little Notes",
+      "Tooltip": "Each key is a color and a musical note. Place several to build a xylophone!"
+    },
+    {
+      "Name": "Pop the Balloon",
+      "Tooltip": "Each tap inflates the balloon a little… on the third: POP! Then a new one floats up."
+    },
+    {
+      "Name": "Animals (real sounds)",
+      "Tooltip": "Same as Animals, but with real recordings of the animals."
+    },
+    {
+      "Name": "Peekaboo (real sounds)",
+      "Tooltip": "Same as Peekaboo, but the animal makes its real sound."
+    },
+    {
+      "Name": "Music Box",
+      "Tooltip": "Each tap plays the next note of \"Twinkle, Twinkle, Little Star\". Any tapping becomes music!"
+    },
+    {
+      "Name": "Vehicles",
+      "Tooltip": "Car, train, ambulance, plane… each with its own gentle real sound. Tap and it drives away!"
+    },
+    {
+      "Name": "Soap Bubbles",
+      "Tooltip": "Bubbles float up from the wand. Tap to pop them; tap an empty key to blow new ones."
+    },
+    {
+      "Name": "Catch the Firefly",
+      "Tooltip": "A firefly wanders slowly between keys. Tap it to see it glow! (Use several keys.)"
+    },
+    {
+      "Name": "Feed Me",
+      "Tooltip": "Tap to feed the little creature. On the fourth fruit: giggles… and a tiny burp!"
+    }
+  ],
+  "Localization": {}
+}

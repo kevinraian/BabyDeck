@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Bebê Deck - simulador</title>
+<style>
+  body { background:#1b1b1f; color:#ddd; font-family:system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; padding:24px; }
+  #deck { display:grid; grid-template-columns:repeat(5, 84px); gap:10px; background:#2a2a30; padding:18px; border-radius:18px; }
+  #deck img { width:84px; height:84px; border-radius:16px; cursor:pointer; background:#000; transition:transform .05s; }
+  #deck img:active { transform:scale(.94); }
+  p { opacity:.7; }
+</style>
+</head>
+<body>
+<h2>Bebê Deck: simulador (clique nas teclas)</h2>
+<div id="deck"></div>
+<p>Linha 1-2: Bichinho / Esconde-Esconde · Linha 3: Notinhas · Linha 4: Balões · 5: som real · 6: Caixinha · 7: Veículos · 8: Bolhas · 9: Vaga-lume · 10: Comidinha</p>
+<script>
+  // Mock mínimo do $UD do Ulanzi
+  window.SOUND_BASE = '../com.kevinraian.babydeck.ulanziPlugin/sounds/';
+  var handlers = {};
+  var $UD = {
+    language: new URLSearchParams(location.search).get('lang') || 'en',
+    connect: function () {},
+    onConnected: function (f) { handlers.connected = f; },
+    onAdd: function (f) { handlers.add = f; },
+    onSetActive: function (f) { handlers.setactive = f; },
+    onRun: function (f) { handlers.run = f; },
+    onClear: function (f) { handlers.clear = f; },
+    emit: function (n, j) { handlers[n] && handlers[n](j); },
+    setBaseDataIcon: function (ctx, data) { var el = document.getElementById(ctx); if (el) el.src = data; }
+  };
+</script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/sound.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/draw.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/voices.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/BabyKeys.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Balloon.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/MusicBox.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Vehicles.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Bubbles.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Firefly.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/actions/Feed.js"></script>
+<script src="../com.kevinraian.babydeck.ulanziPlugin/plugin/app.js"></script>
+<script>
+  var layout = ['bichinho','esconde','bichinho','esconde','bichinho',
+                'bichinho','bichinho','esconde','bichinho','bichinho',
+                'notinha','notinha','notinha','notinha','notinha',
+                'balao','balao','balao','balao','balao',
+                'bichinhoreal','bichinhoreal','escondereal','bichinhoreal','bichinhoreal',
+                'caixinha','caixinha','caixinha','caixinha','caixinha',
+                'veiculos','veiculos','veiculos','veiculos','veiculos',
+                'bolhas','bolhas','bolhas','bolhas','bolhas',
+                'vagalume','vagalume','vagalume','vagalume','vagalume',
+                'comidinha','comidinha','comidinha','comidinha','comidinha'];
+  var deck = document.getElementById('deck');
+  layout.forEach(function (t, i) {
+    var jsn = { uuid: 'com.kevinraian.babydeck.' + t, key: 'k' + i, actionid: 'a' + i };
+    jsn.context = jsn.uuid + '___' + jsn.key + '___' + jsn.actionid;
+    var img = document.createElement('img');
+    img.id = jsn.context;
+    img.addEventListener('mousedown', function () { handlers.run(jsn); });
+    deck.appendChild(img);
+    handlers.add(jsn);
+  });
+</script>
+</body>
+</html>

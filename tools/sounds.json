@@ -1,0 +1,21 @@
+[
+  {"id":"dog","file":"downloads/raw/dog.ogg","maxDur":1.4},
+  {"id":"cat","file":"downloads/raw/cat.wav","maxDur":1.5},
+  {"id":"cow","file":"downloads/raw/cow.ogg","maxDur":2},
+  {"id":"chick","file":"downloads/raw/chick.ogg","maxDur":1.6},
+  {"id":"frog","file":"downloads/raw/frog.oga","maxDur":1.4},
+  {"id":"pig","files":["downloads/raw/pig1.ogg","downloads/raw/pig2.ogg"],"maxDur":0.6},
+  {"id":"sheep","file":"downloads/raw/sheep.ogg","maxDur":1.6},
+  {"id":"lion","file":"downloads/raw/lion.ogg","maxDur":2},
+  {"id":"elephant","file":"downloads/raw/elephant.ogg","maxDur":1.5},
+  {"id":"monkey","file":"downloads/raw/monkey.ogg","start":1.5,"maxDur":2.2},
+  {"id":"duck","file":"downloads/raw/duck.ogg","maxDur":1.4},
+  {"id":"vcar","maxDur":0.35,"lp":3500,"fadeIn":0.05,"fadeOut":0.25,"soft":true,"files":["downloads/raw/vcar.wav","downloads/raw/vcar.wav"]},
+  {"id":"vtrain","file":"downloads/raw/vtrain.ogg","maxDur":1.5,"lp":3000,"fadeIn":0.05,"fadeOut":0.25,"soft":true},
+  {"id":"vsiren","file":"downloads/raw/vsiren.wav","maxDur":1.5,"lp":3000,"fadeIn":0.05,"fadeOut":0.25,"soft":true},
+  {"id":"vplane","file":"downloads/raw/vplane.ogg","maxDur":1.5,"lp":4000,"fadeIn":0.05,"fadeOut":0.25,"soft":true},
+  {"id":"vtractor","file":"downloads/raw/vtractor.ogg","maxDur":1.5,"lp":3000,"fadeIn":0.05,"fadeOut":0.25,"soft":true},
+  {"id":"vbike","file":"downloads/raw/vbike.wav","maxDur":1.2,"lp":4000,"fadeIn":0.05,"fadeOut":0.25,"soft":true},
+  {"id":"vship","file":"downloads/raw/vship.ogg","maxDur":1.5,"lp":2500,"fadeIn":0.05,"fadeOut":0.25,"soft":true},
+  {"id":"vfiretruck","file":"downloads/raw/vfiretruck.ogg","maxDur":1.5,"lp":3500,"fadeIn":0.05,"fadeOut":0.25,"soft":true}
+]

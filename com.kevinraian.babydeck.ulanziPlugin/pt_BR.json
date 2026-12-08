@@ -1,0 +1,51 @@
+{
+  "Name": "BabyDeck",
+  "Description": "Jogos suaves para bebês: bichinhos, esconde-esconde, música, balões, bolhas, veículos e mais. Sem perder, sem pressa, só diversão.",
+  "Actions": [
+    {
+      "Name": "Bichinho",
+      "Tooltip": "Aperte e o bichinho pula e faz o som dele. Cada toque traz um bichinho novo."
+    },
+    {
+      "Name": "Esconde-Esconde",
+      "Tooltip": "Cadê? Achou! A cortina abre e mostra um bichinho."
+    },
+    {
+      "Name": "Notinha",
+      "Tooltip": "Cada tecla é uma cor e uma nota musical. Coloque várias para fazer um xilofone!"
+    },
+    {
+      "Name": "Estoura-Balão",
+      "Tooltip": "Cada toque enche o balão um pouquinho… no terceiro: POP! E vem outro balão."
+    },
+    {
+      "Name": "Bichinho (som real)",
+      "Tooltip": "Igual ao Bichinho, mas com gravações reais dos animais."
+    },
+    {
+      "Name": "Esconde-Esconde (som real)",
+      "Tooltip": "Igual ao Esconde-Esconde, mas o bicho faz o som real."
+    },
+    {
+      "Name": "Caixinha de Música",
+      "Tooltip": "Cada toque toca a próxima nota de \"Brilha, brilha, estrelinha\". Qualquer jeito de apertar vira música!"
+    },
+    {
+      "Name": "Veículos",
+      "Tooltip": "Carro, trem, ambulância, avião… cada um com seu som real e suave. Aperte e ele sai andando!"
+    },
+    {
+      "Name": "Bolhas de Sabão",
+      "Tooltip": "Bolhas saem da varinha e sobem. Toque para estourar; numa tecla vazia, sopra bolhas novas."
+    },
+    {
+      "Name": "Pega o Vaga-lume",
+      "Tooltip": "Um vaga-lume passeia devagar entre as teclas. Toque nele para ver o brilho! (Use várias teclas.)"
+    },
+    {
+      "Name": "Dá Comidinha",
+      "Tooltip": "Toque para dar frutinhas ao bichinho. Na quarta: risadinha… e um arrotinho!"
+    }
+  ],
+  "Localization": {}
+}

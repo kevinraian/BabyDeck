@@ -1,0 +1,8 @@
+# Original recordings downloaded for processing (sources in sounds/CREDITS.md)
+downloads/
+# Local editor / agent settings
+.claude/
+.vscode/
+node_modules/
+.DS_Store
+Thumbs.db
