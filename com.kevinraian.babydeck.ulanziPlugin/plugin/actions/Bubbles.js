@@ -15,19 +15,28 @@ function allBubbleKeys() {
         .filter(function (k) { return k instanceof BubbleKey && k.allowSend; });
 }
 
+// Os timers só existem enquanto há tecla de bolhas visível, e NUNCA tocam som:
+// som só sai de um toque da criança (senão "vaza" quando a página do deck muda).
 function startBubbles() {
     if (Bubbles.ticker) return;
     Bubbles.ticker = setInterval(function () {
-        allBubbleKeys().forEach(function (k) { k.tick(); });
+        var keys = allBubbleKeys();
+        if (!keys.length) { stopBubbles(); return; }
+        keys.forEach(function (k) { k.tick(); });
     }, Bubbles.TICK);
-    // de tempos em tempos uma bolha nasce numa tecla aleatória
+    // de tempos em tempos uma bolha nasce (em silêncio) numa tecla aleatória
     Bubbles.spawner = setInterval(function () {
         var keys = allBubbleKeys();
-        if (!keys.length) return;
+        if (!keys.length) { stopBubbles(); return; }
         var total = keys.reduce(function (n, k) { return n + k.bubbles.length; }, 0);
         if (total >= Bubbles.MAX_GLOBAL) return;
-        keys[Math.floor(Math.random() * keys.length)].spawn();
+        keys[Math.floor(Math.random() * keys.length)].spawn(true);
     }, 1700);
+}
+
+function stopBubbles() {
+    clearInterval(Bubbles.ticker); clearInterval(Bubbles.spawner);
+    Bubbles.ticker = Bubbles.spawner = null;
 }
 
 var BUBBLE_HUES = [190, 280, 330, 50, 140];
@@ -141,6 +150,7 @@ BubbleKey.prototype.drawIdle = function (w) {
 };
 
 BubbleKey.prototype.onPress = function () {
+    startBubbles();
     if (!this.bubbles.length) {
         // tecla vazia: sopra duas bolhas novas, "blub blub"
         this.spawn();
@@ -166,6 +176,13 @@ BubbleKey.prototype.wiggle = function () { this.spawn(true); };
 
 BubbleKey.prototype.setActive = function (active) {
     BabyKey.prototype.setActive.call(this, active);
+    if (!this.allowSend) { this.bubbles = []; this.drops = []; }  // saiu da tela: esvazia
+    else startBubbles();
     this.busy = this.bubbles.length > 0;
     this.dirty = true;
+};
+
+BubbleKey.prototype.destroy = function () {
+    BabyKey.prototype.destroy.call(this);
+    if (!allBubbleKeys().length) stopBubbles();
 };

@@ -19,10 +19,13 @@ function allFireflyKeys() {
 
 function fireflyHolder() { return Baby.keys[Firefly.at] || null; }
 
+// Timers só enquanto há tecla de vaga-lume visível; o passeio automático é
+// silencioso (som só depois de um toque - senão "vaza" com a página fora da tela).
 function startFirefly() {
     if (Firefly.pulseTimer) return;
     // brilho pulsando só na tecla que tem o vaga-lume
     Firefly.pulseTimer = setInterval(function () {
+        if (!allFireflyKeys().length) { stopFirefly(); return; }
         Firefly.phase += 0.35;
         var h = fireflyHolder();
         if (!h || !h.allowSend) { moveFirefly(); return; }
@@ -35,8 +38,13 @@ function startFirefly() {
     }, Firefly.STAY);
 }
 
+function stopFirefly() {
+    clearInterval(Firefly.pulseTimer); clearInterval(Firefly.moveTimer);
+    Firefly.pulseTimer = Firefly.moveTimer = null;
+}
+
 // leva o vaga-lume para outra tecla (com animação de saída e chegada)
-function moveFirefly() {
+function moveFirefly(withSound) {
     var keys = allFireflyKeys();
     if (!keys.length) { Firefly.at = null; return; }
     var from = fireflyHolder();
@@ -50,7 +58,7 @@ function moveFirefly() {
     if (from !== to) {
         to.animate(6, 60, function (p) { to.drawScene(true, 1, 72 - (1 - p) * 70, 62 + (1 - p) * 60, p); },
             function () { to.refresh(); });
-        Sound.play([{ f0: 900, f1: 1300, dur: 0.12, type: 'sine', gain: 0.06 }]);
+        if (withSound) Sound.play([{ f0: 900, f1: 1300, dur: 0.12, type: 'sine', gain: 0.06 }]);
     }
 }
 
@@ -119,6 +127,7 @@ FireflyKey.prototype.drawIdle = function (w) {
 
 FireflyKey.prototype.onPress = function () {
     var self = this;
+    startFirefly();
     if (Firefly.at === this.context) {
         // pegou! sininhos subindo + estrelinhas
         [1318.5, 1568, 2093].forEach(function (f, i) { Sound.bell(f, { delay: i * 0.1, gain: 0.7, len: 1.0 }); });
@@ -127,7 +136,7 @@ FireflyKey.prototype.onPress = function () {
             Draw.burst(self.c, easeOut(p), ['#FFF68F', '#D2FF5A', '#FFFFFF', '#FFD60A']);
             Draw.label(self.c, { pt: 'Oba!', en: 'Yay!' }, 124, '#FFF68F');
         }, function () {
-            self.later(400, function () { moveFirefly(); });
+            self.later(400, function () { moveFirefly(true); });
         });
     } else {
         // tecla sem vaga-lume: brilho suave + ele pisca forte onde está
@@ -148,7 +157,13 @@ FireflyKey.prototype.wiggle = function () {
     if (Firefly.at === this.context) BabyKey.prototype.wiggle.call(this);
 };
 
+FireflyKey.prototype.setActive = function (active) {
+    BabyKey.prototype.setActive.call(this, active);
+    if (this.allowSend) startFirefly();
+};
+
 FireflyKey.prototype.destroy = function () {
     BabyKey.prototype.destroy.call(this);
     if (Firefly.at === this.context) { Firefly.at = null; moveFirefly(); }
+    if (!allFireflyKeys().length) stopFirefly();
 };
